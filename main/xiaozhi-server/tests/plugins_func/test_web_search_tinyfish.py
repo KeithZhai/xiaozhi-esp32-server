@@ -63,6 +63,7 @@ async def test_tinyfish_sends_key_header_and_query_only(fake_http):
     assert request["url"] == "https://api.search.tinyfish.ai"
     assert request["params"] == {"query": "上海天气"}
     assert request["headers"]["X-API-Key"] == "tf-key"
+    assert request["headers"]["X-TF-Client-Name"] == "xiaozhi-esp32-server"
     assert request["headers"]["User-Agent"] == "xiaozhi-esp32-server"
     assert "Authorization" not in request["headers"]
 
